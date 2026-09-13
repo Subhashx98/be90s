@@ -29,7 +29,7 @@
                 {{- product.title -}}
               </a>
             </li>
-          {%- when 'collection' and collection.handle -%}
+          {%- when 'collection' -%}
             {%- if current_tags -%}
               <li class="breadcrumbs__item">
                 {{ collection.title | link_to: collection.url }}
@@ -128,7 +128,7 @@
             "name": "{{ product.title | escape }}",
             "item": "{{ shop.url }}{{ product.url }}"
           }
-          {%- when 'collection' and collection.handle -%}
+          {%- when 'collection' -%}
           ,{
             "@type": "ListItem",
             "position": {{ position }},
@@ -161,4 +161,16 @@
     }
   </script>
   {%- endunless -%}
-  
+  {%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{%- when 'collection' and collection.handle -%}"
+  to: "{%- when 'collection' -%}"
+  position: 1370..1395
+- from: "{%- when 'collection' and collection.handle -%}"
+  to: "{%- when 'collection' -%}"
+  position: 5167..5192
+{%- endcomment -%}
